@@ -1,0 +1,31 @@
+# Name: Vivek Singh | Program 15 (File 2): kitchen_report.py
+
+import billing_utils
+from billing_utils import GST_RATE, grand_total
+
+ORDERS = {
+    "A101": {"roti": 4, "dal tadka": 1},
+    "A102": {"paneer butter masala": 2, "jeera rice": 2, "gulab jamun": 2},
+    "A103": {"salad": 1},
+}
+
+# __name__ is "__main__" in the script being executed directly,
+# whereas an imported module gets its own filename ("billing_utils") as __name__.
+print("This file is running as:", __name__)
+print("Imported module name   :", billing_utils.__name__)
+print("GST rate from module   :", GST_RATE, "percent\n")
+
+day_total = 0
+for oid, order in ORDERS.items():
+    food = billing_utils.item_total(order)
+    payable = grand_total(order)
+    day_total += payable
+    print(
+        f"{oid}  food {food:<6} delivery "
+        f"{billing_utils.delivery_charge(food):<4} payable {payable}"
+    )
+
+print("\nCollection for the day:", round(day_total, 2))
+
+public_names = [name for name in dir(billing_utils) if not name.startswith("_")]
+print("What billing_utils offers:", public_names)
